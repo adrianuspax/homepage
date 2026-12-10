@@ -1,0 +1,35 @@
+# Adicione novas categorias ou links seguindo o formato abaixo.
+# O campo `icon` aponta para um arquivo em `assets/icons/` (opcional: usa `link.svg` se omitido).
+
+- category: Redes Sociais
+  items:
+    - name: Facebook
+      url: https://www.facebook.com/
+      icon: facebook.svg
+    - name: Instagram
+      url: https://www.instagram.com/
+      icon: instagram.svg
+    - name: LinkedIn
+      url: https://www.linkedin.com/
+      icon: linkedin.svg
+
+- category: Media
+  items:
+    - name: Youtube
+      url: https://www.youtube.com/
+      icon: youtube.svg
+    - name: YT Music
+      url: https://music.youtube.com/
+      icon: yt-music.svg
+    - name: Twitch
+      url: https://www.twitch.tv/
+      icon: twitch.svg
+
+- category: Emails
+  items:
+    - name: Outlook
+      url: https://outlook.live.com/mail/
+      icon: outlook.svg
+    - name: Gmail
+      url: https://mail.google.com/
+      icon: gmail.svg

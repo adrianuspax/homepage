@@ -1,1 +1,20 @@
-# Hello Wolrd
+# Homepage
+
+Página inicial pessoal em Jekyll (`jekyll-theme-hacker`) hospedada via GitHub Pages.
+
+## Como expandir
+
+Toda a lista de categorias e links fica centralizada em [`_data/links.yml`](_data/links.yml). Para adicionar novas categorias ou sites, basta editar esse arquivo:
+
+```yaml
+- category: Nova Categoria
+  items:
+    - name: Meu Site
+      url: https://exemplo.com/
+      icon: meu-site.svg   # opcional (usa assets/icons/link.svg se omitido)
+      new_tab: true        # opcional (abre em nova aba)
+```
+
+### Ícones
+- Os ícones ficam salvos localmente em `assets/icons/` (formato `.svg`).
+- Caso não especifique `icon`, o template usa automaticamente `assets/icons/link.svg`.
