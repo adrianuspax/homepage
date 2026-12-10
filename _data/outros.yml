@@ -1,0 +1,6 @@
+# Páginas menos relevantes exibidas no rodapé em "Outros" (apenas texto, sem ícones).
+# Adicione itens seguindo o formato abaixo:
+#
+# - name: Exemplo
+#   url: https://exemplo.com/
+#   new_tab: true   # opcional (abre em nova aba)

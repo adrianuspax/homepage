@@ -148,3 +148,58 @@ header {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+.home-footer {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px dashed #2e2e2e;
+}
+
+.others-toggle {
+  cursor: pointer;
+  color: #b5e853;
+  font-size: 1rem;
+  font-weight: bold;
+  list-style: none;
+  user-select: none;
+  display: inline-block;
+}
+
+.others-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.others-toggle::before {
+  content: "+ ";
+  opacity: 0.75;
+}
+
+.others-section[open] .others-toggle::before {
+  content: "- ";
+}
+
+.others-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin-top: 12px;
+}
+
+.other-link {
+  color: #eaeaea;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.other-link:hover,
+.other-link:focus-visible {
+  color: #b5e853;
+  text-decoration: underline;
+  outline: none;
+}
+
+.others-empty {
+  margin: 10px 0 0 0;
+  font-size: 0.85rem;
+  color: #888;
+}

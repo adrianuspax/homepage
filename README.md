@@ -29,3 +29,12 @@ Toda a lista de categorias e links fica centralizada em [`_data/links.yml`](_dat
 ### Ícones
 - Os ícones ficam salvos localmente em `assets/icons/` (formato `.svg`).
 - Caso não especifique `icon`, o template usa automaticamente `assets/icons/link.svg`.
+
+### Outros (rodapé recolhível, apenas texto)
+Links menos relevantes no rodapé ficam em [`_data/outros.yml`](_data/outros.yml), sem categorias e sem ícones:
+
+```yaml
+- name: Meu Link
+  url: https://exemplo.com/
+  new_tab: true        # opcional (abre em nova aba)
+```

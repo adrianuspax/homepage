@@ -37,6 +37,21 @@ title: Home
   </div>
 </section>
 {% endfor %}
+
+<footer class="home-footer">
+<details class="others-section" id="others-section">
+  <summary class="others-toggle">Outros</summary>
+  {% if site.data.outros and site.data.outros.size > 0 %}
+  <div class="others-list">
+  {% for item in site.data.outros %}
+    <a class="other-link" href="{{ item.url }}" data-name="{{ item.name | downcase }}"{% if item.new_tab %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ item.name }}</a>
+  {% endfor %}
+  </div>
+  {% else %}
+  <p class="others-empty">Nenhum link cadastrado em <code>_data/outros.yml</code>.</p>
+  {% endif %}
+</details>
+</footer>
 </div>
 
 <script>
@@ -76,6 +91,26 @@ title: Home
 
       section.style.display = visibleCount > 0 ? '' : 'none';
     });
+
+    var othersSection = document.getElementById('others-section');
+    if (othersSection) {
+      var otherLinks = othersSection.querySelectorAll('.other-link');
+      if (otherLinks.length > 0) {
+        var othersVisible = 0;
+        otherLinks.forEach(function (link) {
+          var name = link.getAttribute('data-name') || '';
+          var show = q === '' || name.indexOf(q) !== -1;
+          link.style.display = show ? '' : 'none';
+          if (show) othersVisible++;
+        });
+        othersSection.style.display = othersVisible > 0 ? '' : 'none';
+        if (q !== '' && othersVisible > 0) {
+          othersSection.open = true;
+        } else if (q === '') {
+          othersSection.open = false;
+        }
+      }
+    }
   }
 
   input.addEventListener('input', applyFilter);
