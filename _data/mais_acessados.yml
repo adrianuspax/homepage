@@ -1,0 +1,15 @@
+# Sites exibidos na barra de "Mais acessados" (apenas botão com ícone).
+# Adicione ou remova itens seguindo o formato abaixo.
+
+- name: Youtube
+  url: https://www.youtube.com/
+  icon: youtube.svg
+- name: YT Music
+  url: https://music.youtube.com/
+  icon: yt-music.svg
+- name: Gmail
+  url: https://mail.google.com/
+  icon: gmail.svg
+- name: Outlook
+  url: https://outlook.live.com/mail/
+  icon: outlook.svg

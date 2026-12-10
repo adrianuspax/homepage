@@ -4,6 +4,17 @@ Página inicial pessoal em Jekyll (`jekyll-theme-hacker`) hospedada via GitHub P
 
 ## Como expandir
 
+### Mais acessados (somente ícone)
+Os botões de acesso rápido no topo ficam em [`_data/mais_acessados.yml`](_data/mais_acessados.yml):
+
+```yaml
+- name: Meu Site
+  url: https://exemplo.com/
+  icon: meu-site.svg   # opcional (usa assets/icons/link.svg se omitido)
+  new_tab: true        # opcional (abre em nova aba)
+```
+
+### Categorias e links
 Toda a lista de categorias e links fica centralizada em [`_data/links.yml`](_data/links.yml). Para adicionar novas categorias ou sites, basta editar esse arquivo:
 
 ```yaml

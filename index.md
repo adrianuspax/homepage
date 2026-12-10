@@ -9,6 +9,20 @@ title: Home
 </div>
 
 <div id="links-container">
+{% if site.data.mais_acessados and site.data.mais_acessados.size > 0 %}
+<section class="quick-section" id="quick-section">
+  <h2 class="category-title">Mais acessados</h2>
+  <div class="quick-grid">
+  {% for item in site.data.mais_acessados %}
+    {% assign icon_file = item.icon | default: "link.svg" %}
+    <a class="quick-btn" href="{{ item.url }}" title="{{ item.name }}" aria-label="{{ item.name }}" data-name="{{ item.name | downcase }}"{% if item.new_tab %} target="_blank" rel="noopener noreferrer"{% endif %}>
+      <img class="quick-icon" src="{{ '/assets/icons/' | append: icon_file | relative_url }}" alt="{{ item.name }}" loading="lazy">
+    </a>
+  {% endfor %}
+  </div>
+</section>
+{% endif %}
+
 {% for group in site.data.links %}
 <section class="category-section" data-category="{{ group.category | downcase }}">
   <h2 class="category-title">{{ group.category }}</h2>
@@ -32,6 +46,20 @@ title: Home
 
   function applyFilter() {
     var q = input.value.trim().toLowerCase();
+
+    var quickSection = document.getElementById('quick-section');
+    if (quickSection) {
+      var quickBtns = quickSection.querySelectorAll('.quick-btn');
+      var quickVisible = 0;
+      quickBtns.forEach(function (btn) {
+        var name = btn.getAttribute('data-name') || '';
+        var show = q === '' || name.indexOf(q) !== -1;
+        btn.style.display = show ? '' : 'none';
+        if (show) quickVisible++;
+      });
+      quickSection.style.display = quickVisible > 0 ? '' : 'none';
+    }
+
     var sections = document.querySelectorAll('.category-section');
     sections.forEach(function (section) {
       var cat = section.getAttribute('data-category') || '';
