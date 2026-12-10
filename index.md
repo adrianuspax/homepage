@@ -15,7 +15,7 @@ title: Home
   <div class="quick-grid">
   {% for item in site.data.mais_acessados %}
     {% assign icon_file = item.icon | default: "link.svg" %}
-    <a class="quick-btn" href="{{ item.url }}" title="{{ item.name }}" aria-label="{{ item.name }}" data-name="{{ item.name | downcase }}"{% if item.new_tab %} target="_blank" rel="noopener noreferrer"{% endif %}>
+    <a class="quick-btn" href="{{ item.url }}" title="{{ item.name }}" aria-label="{{ item.name }}" data-name="{{ item.name | downcase }}"{% unless item.new_tab == false %} target="_blank" rel="noopener noreferrer"{% endunless %}>
       <img class="quick-icon" src="{{ '/assets/icons/' | append: icon_file | relative_url }}" alt="{{ item.name }}" loading="lazy">
     </a>
   {% endfor %}
@@ -29,7 +29,7 @@ title: Home
   <div class="links-grid">
   {% for item in group.items %}
     {% assign icon_file = item.icon | default: "link.svg" %}
-    <a class="link-card" href="{{ item.url }}" data-name="{{ item.name | downcase }}"{% if item.new_tab %} target="_blank" rel="noopener noreferrer"{% endif %}>
+    <a class="link-card" href="{{ item.url }}" data-name="{{ item.name | downcase }}"{% unless item.new_tab == false %} target="_blank" rel="noopener noreferrer"{% endunless %}>
       <img class="link-icon" src="{{ '/assets/icons/' | append: icon_file | relative_url }}" alt="{{ item.name }}" loading="lazy">
       <span class="link-name">{{ item.name }}</span>
     </a>
@@ -44,7 +44,7 @@ title: Home
   {% if site.data.outros and site.data.outros.size > 0 %}
   <div class="others-list">
   {% for item in site.data.outros %}
-    <a class="other-link" href="{{ item.url }}" data-name="{{ item.name | downcase }}"{% if item.new_tab %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ item.name }}</a>
+    <a class="other-link" href="{{ item.url }}" data-name="{{ item.name | downcase }}"{% unless item.new_tab == false %} target="_blank" rel="noopener noreferrer"{% endunless %}>{{ item.name }}</a>
   {% endfor %}
   </div>
   {% else %}

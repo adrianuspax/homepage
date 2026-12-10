@@ -3,4 +3,4 @@
 #
 # - name: Exemplo
 #   url: https://exemplo.com/
-#   new_tab: true   # opcional (abre em nova aba)
+#   new_tab: false  # opcional (por padrão abre em nova aba)

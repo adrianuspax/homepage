@@ -11,7 +11,7 @@ Os botões de acesso rápido no topo ficam em [`_data/mais_acessados.yml`](_data
 - name: Meu Site
   url: https://exemplo.com/
   icon: meu-site.svg   # opcional (usa assets/icons/link.svg se omitido)
-  new_tab: true        # opcional (abre em nova aba)
+  new_tab: false       # opcional (por padrão abre em nova aba)
 ```
 
 ### Categorias e links
@@ -23,7 +23,7 @@ Toda a lista de categorias e links fica centralizada em [`_data/links.yml`](_dat
     - name: Meu Site
       url: https://exemplo.com/
       icon: meu-site.svg   # opcional (usa assets/icons/link.svg se omitido)
-      new_tab: true        # opcional (abre em nova aba)
+      new_tab: false       # opcional (por padrão abre em nova aba)
 ```
 
 ### Ícones
@@ -36,5 +36,5 @@ Links menos relevantes no rodapé ficam em [`_data/outros.yml`](_data/outros.yml
 ```yaml
 - name: Meu Link
   url: https://exemplo.com/
-  new_tab: true        # opcional (abre em nova aba)
+  new_tab: false       # opcional (por padrão abre em nova aba)
 ```
