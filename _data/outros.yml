@@ -4,3 +4,19 @@
 # - name: Exemplo
 #   url: https://exemplo.com/
 #   new_tab: false  # opcional (por padrão abre em nova aba)
+
+- name: Animes Torrents
+  url: https://www.animestorrents.com/
+  new_tab: false
+
+- name: xfilmes
+  url: https://www.xfilmes2.com/
+  new_tab: false
+
+- name: Comando Play
+  url: https://comandoplay.tv/
+  new_tab: false
+
+- name: Anime Fire
+  url: https://animefire.one/
+  new_tab: false
