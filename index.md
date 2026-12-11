@@ -4,7 +4,7 @@ title: Home
 ---
 
 <div class="home-header">
-  <h1>~/home</h1>
+  <h1>/home</h1>
   <input type="search" id="link-filter" class="filter-input" placeholder="Filtrar (/)" aria-label="Filtrar links" autocomplete="off">
 </div>
 

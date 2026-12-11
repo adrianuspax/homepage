@@ -7,6 +7,18 @@
 - name: YT Music
   url: https://music.youtube.com/
   icon: yt-music.svg
+- name: Facebook
+  url: https://www.facebook.com/
+  icon: facebook.svg
+- name: Instagram
+  url: https://www.instagram.com/
+  icon: instagram.svg
+- name: G1
+  url: https://g1.globo.com/
+  icon: g1.svg
+- name: GitHub
+  url: https://github.com/
+  icon: github.svg
 - name: Gmail
   url: https://mail.google.com/
   icon: gmail.svg
