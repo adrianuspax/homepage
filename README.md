@@ -25,6 +25,16 @@ As opções de IA ficam em [`_data/ias.yml`](_data/ias.yml). Para adicionar nova
   copy_prompt: true    # opcional (copia a pergunta e abre a URL, útil p/ sites que não aceitam ?q=)
 ```
 
+### Tradutor Híbrido (EN ↔ PT)
+Os serviços externos da barra de tradução ficam em [`_data/tradutores.yml`](_data/tradutores.yml):
+
+```yaml
+- name: Meu Tradutor
+  en_to_pt: https://exemplo.com/en-pt?text={q}
+  pt_to_en: https://exemplo.com/pt-en?text={q}
+  default: true        # opcional (define como padrão)
+```
+
 ### Mais acessados (somente ícone)
 Os botões de acesso rápido no topo ficam em [`_data/mais_acessados.yml`](_data/mais_acessados.yml):
 

@@ -1,0 +1,11 @@
+# Serviços externos para a barra híbrida de tradução (EN ↔ PT).
+# O item com `default: true` (ou o primeiro da lista) será o padrão.
+# Use `{q}` onde o texto codificado deve ser inserido em cada direção.
+
+- name: Google Tradutor
+  en_to_pt: https://translate.google.com/?sl=en&tl=pt&text={q}&op=translate
+  pt_to_en: https://translate.google.com/?sl=pt&tl=en&text={q}&op=translate
+  default: true
+- name: DeepL
+  en_to_pt: https://www.deepl.com/pt-BR/translator#en/pt-br/{q}
+  pt_to_en: https://www.deepl.com/pt-BR/translator#pt/en-us/{q}
