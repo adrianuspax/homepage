@@ -15,6 +15,16 @@ Os motores de busca ficam em [`_data/buscadores.yml`](_data/buscadores.yml). Par
 
 *(Se o termo de busca precisar ficar no meio da URL, use `{q}` no local desejado, ex.: `https://exemplo.com/busca/{q}/itens`.)*
 
+### Inteligências Artificiais (barra de perguntas no topo)
+As opções de IA ficam em [`_data/ias.yml`](_data/ias.yml). Para adicionar novas IAs:
+
+```yaml
+- name: Minha IA
+  url: https://exemplo.ai/?q=
+  default: true        # opcional (define como padrão)
+  copy_prompt: true    # opcional (copia a pergunta e abre a URL, útil p/ sites que não aceitam ?q=)
+```
+
 ### Mais acessados (somente ícone)
 Os botões de acesso rápido no topo ficam em [`_data/mais_acessados.yml`](_data/mais_acessados.yml):
 

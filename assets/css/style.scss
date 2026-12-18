@@ -42,11 +42,18 @@ header {
   box-shadow: 0 0 8px rgba(181, 232, 83, 0.2);
 }
 
+.top-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
 .web-search {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 28px;
+  margin: 0;
 }
 
 .search-select,
@@ -66,6 +73,7 @@ header {
 .search-select {
   cursor: pointer;
   color: #b5e853;
+  min-width: 175px;
 }
 
 .search-input {
@@ -85,12 +93,20 @@ header {
   border-color: #3a4a1c;
   font-weight: bold;
   padding: 9px 18px;
+  min-width: 112px;
+  text-align: center;
 }
 
 .search-btn:hover,
 .search-btn:focus-visible {
   border-color: #b5e853;
   background: rgba(181, 232, 83, 0.1);
+}
+
+.ai-hint {
+  margin: 6px 2px 0 2px;
+  font-size: 0.82rem;
+  color: #9ec455;
 }
 
 .quick-section {

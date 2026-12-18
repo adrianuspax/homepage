@@ -1,0 +1,17 @@
+# Inteligências artificiais exibidas na barra de perguntas no topo da página.
+# O item com `default: true` (ou o primeiro da lista) será o padrão.
+# Se a IA não aceitar pergunta via URL (ex.: app do Gemini), use `copy_prompt: true`
+# para copiar a pergunta automaticamente para a área de transferência ao abrir o site.
+
+- name: Google IA (Gemini)
+  url: https://www.google.com/search?udm=50&q=
+  default: true
+- name: Gemini (App)
+  url: https://gemini.google.com/app
+  copy_prompt: true
+- name: ChatGPT
+  url: https://chatgpt.com/?q=
+- name: Grok
+  url: https://grok.com/?q=
+- name: Perplexity
+  url: https://www.perplexity.ai/search?q=

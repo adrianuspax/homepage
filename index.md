@@ -8,6 +8,7 @@ title: Home
   <input type="search" id="link-filter" class="filter-input" placeholder="Filtrar (/)" aria-label="Filtrar links" autocomplete="off">
 </div>
 
+<div class="top-bars">
 {% if site.data.buscadores and site.data.buscadores.size > 0 %}
 <form class="web-search" id="web-search-form">
   <select id="search-engine" class="search-select" aria-label="Motor de busca">
@@ -19,6 +20,22 @@ title: Home
   <button type="submit" class="search-btn">Buscar</button>
 </form>
 {% endif %}
+
+{% if site.data.ias and site.data.ias.size > 0 %}
+<div class="ai-bar-group">
+<form class="web-search ai-search" id="ai-search-form">
+  <select id="ai-engine" class="search-select" aria-label="Inteligência Artificial">
+  {% for ai in site.data.ias %}
+    <option value="{{ ai.url }}"{% if ai.copy_prompt %} data-copy="true"{% endif %}{% if ai.default %} selected{% endif %}>{{ ai.name }}</option>
+  {% endfor %}
+  </select>
+  <input type="search" id="ai-query" class="search-input" placeholder="Perguntar à IA..." aria-label="Pergunta para a IA" autocomplete="off">
+  <button type="submit" class="search-btn">Perguntar</button>
+</form>
+<p id="ai-copy-hint" class="ai-hint" style="display: none;"></p>
+</div>
+{% endif %}
+</div>
 
 <div id="links-container">
 {% if site.data.mais_acessados and site.data.mais_acessados.size > 0 %}
@@ -156,6 +173,68 @@ title: Home
       var encoded = encodeURIComponent(q);
       var target = tpl.indexOf('{q}') !== -1 ? tpl.split('{q}').join(encoded) : tpl + encoded;
       window.open(target, '_blank', 'noopener,noreferrer');
+    });
+  }
+
+  function copyToClipboard(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(function () {});
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (err) {}
+      document.body.removeChild(ta);
+    }
+  }
+
+  var aiForm = document.getElementById('ai-search-form');
+  var aiEngine = document.getElementById('ai-engine');
+  var aiQuery = document.getElementById('ai-query');
+  var aiHint = document.getElementById('ai-copy-hint');
+  if (aiForm && aiEngine && aiQuery) {
+    function updateAiHint(copied) {
+      if (!aiHint) return;
+      var opt = aiEngine.options[aiEngine.selectedIndex];
+      var needsCopy = opt && opt.getAttribute('data-copy') === 'true';
+      if (!needsCopy) {
+        aiHint.style.display = 'none';
+        aiHint.textContent = '';
+      } else {
+        aiHint.style.display = '';
+        aiHint.textContent = copied
+          ? 'Pergunta copiada! Basta colar (Ctrl+V) e enviar na aba aberta.'
+          : 'Este app não aceita pergunta via URL: ao enviar, o texto será copiado automaticamente para colar com Ctrl+V.';
+      }
+    }
+
+    aiEngine.addEventListener('change', function () {
+      updateAiHint(false);
+    });
+    updateAiHint(false);
+
+    aiForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var q = aiQuery.value.trim();
+      if (!q) {
+        aiQuery.focus();
+        return;
+      }
+      var opt = aiEngine.options[aiEngine.selectedIndex];
+      var needsCopy = opt && opt.getAttribute('data-copy') === 'true';
+      var tpl = aiEngine.value;
+      if (needsCopy) {
+        copyToClipboard(q);
+        updateAiHint(true);
+        window.open(tpl, '_blank', 'noopener,noreferrer');
+      } else {
+        var encoded = encodeURIComponent(q);
+        var target = tpl.indexOf('{q}') !== -1 ? tpl.split('{q}').join(encoded) : tpl + encoded;
+        window.open(target, '_blank', 'noopener,noreferrer');
+      }
     });
   }
 })();
