@@ -15,7 +15,7 @@
     - name: X
       url: https://x.com/
       icon: x.svg
-    - name: Thread
+    - name: Threads
       url: https://www.threads.net/
       icon: threads.svg
     - name: Pinterest
@@ -117,7 +117,7 @@
     - name: Tradutor
       url: https://translate.google.com/
       icon: google-translate.svg
-    - name: GMail
+    - name: Gmail
       url: https://mail.google.com/
       icon: gmail.svg
     - name: Fotos
@@ -177,7 +177,7 @@
     - name: Tarefas
       url: https://tasks.google.com/
       icon: google-tasks.svg
-    - name: sites
+    - name: Sites
       url: https://sites.google.com/
       icon: google-sites.svg
 
@@ -213,12 +213,3 @@
     - name: GitHub
       url: https://github.com/
       icon: github.svg
-
-- category: Emails
-  items:
-    - name: Outlook
-      url: https://outlook.live.com/mail/
-      icon: outlook.svg
-    - name: Gmail
-      url: https://mail.google.com/
-      icon: gmail.svg

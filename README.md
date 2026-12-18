@@ -70,5 +70,9 @@ Links menos relevantes no rodapé ficam em [`_data/outros.yml`](_data/outros.yml
   new_tab: false       # opcional (por padrão abre em nova aba)
 ```
 
-## Ferramentas adicionais
-- **Teclado Alfanumérico (`123 / ABC`)**: botão no topo direito que abre um teclado padrão de smartphone (`2=ABC` até `9=WXYZ`) para digitar/converter sequências numéricas e copiá-las rapidamente (o campo é limpo automaticamente ao fechar).
+## Ferramentas e atalhos
+- **Abas rápidas no topo**: alterne entre **Busca** (`Alt+1`), **IA** (`Alt+2`) e **Tradutor** (`Alt+3`).
+- **Filtro instantâneo**: pressione `/` para focar o filtro, digite parte do nome/categoria e pressione `Enter` para abrir imediatamente o primeiro link destacado (`Esc` limpa o filtro).
+- **Categorias recolhíveis**: clique no título de qualquer categoria para recolher ou expandir; o navegador memoriza sua preferência no `localStorage`.
+- **Teclado Alfanumérico (`123 / ABC` ou `Alt+K`)**: abre um teclado padrão de smartphone (`2=ABC` até `9=WXYZ`) para digitar/converter sequências numéricas e copiá-las com `Enter` (o campo é limpo automaticamente ao fechar).
+- **Web App (PWA)**: inclui [`manifest.json`](manifest.json) para instalar a homepage na tela inicial do smartphone em modo tela cheia.

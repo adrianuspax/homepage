@@ -4,71 +4,89 @@ title: Home
 ---
 
 <div class="home-header">
-  <h1>/home</h1>
+  <div class="header-brand">
+    <h1>&#126;/home</h1>
+    <span id="terminal-clock" class="terminal-clock" aria-live="off"></span>
+  </div>
   <div class="header-tools">
-    <button type="button" id="keypad-open-btn" class="keypad-trigger-btn" title="Abrir teclado alfanumérico (123 / ABC)" aria-haspopup="dialog" aria-controls="keypad-modal">123 / ABC</button>
-    <input type="search" id="link-filter" class="filter-input" placeholder="Filtrar (/)" aria-label="Filtrar links" autocomplete="off">
+    <button type="button" id="keypad-open-btn" class="keypad-trigger-btn" title="Abrir teclado alfanumérico (Alt+K)" aria-haspopup="dialog" aria-controls="keypad-modal">123 / ABC</button>
+    <input type="search" id="link-filter" class="filter-input" placeholder="Filtrar (/ + Enter)" aria-label="Filtrar links" autocomplete="off">
   </div>
 </div>
 
-<div class="top-bars">
-{% if site.data.buscadores and site.data.buscadores.size > 0 %}
-<form class="web-search" id="web-search-form">
-  <select id="search-engine" class="search-select" aria-label="Motor de busca">
-  {% for engine in site.data.buscadores %}
-    <option value="{{ engine.url }}"{% if engine.default %} selected{% endif %}>{{ engine.name }}</option>
-  {% endfor %}
-  </select>
-  <input type="search" id="search-query" class="search-input" placeholder="Buscar na internet..." aria-label="Termo de busca" autocomplete="off" autofocus>
-  <button type="submit" class="search-btn">Buscar</button>
-</form>
-{% endif %}
-
-{% if site.data.ias and site.data.ias.size > 0 %}
-<div class="ai-bar-group">
-<form class="web-search ai-search" id="ai-search-form">
-  <select id="ai-engine" class="search-select" aria-label="Inteligência Artificial">
-  {% for ai in site.data.ias %}
-    <option value="{{ ai.url }}"{% if ai.copy_prompt %} data-copy="true"{% endif %}{% if ai.default %} selected{% endif %}>{{ ai.name }}</option>
-  {% endfor %}
-  </select>
-  <input type="search" id="ai-query" class="search-input" placeholder="Perguntar à IA..." aria-label="Pergunta para a IA" autocomplete="off">
-  <button type="submit" class="search-btn">Perguntar</button>
-</form>
-<p id="ai-copy-hint" class="ai-hint" style="display: none;"></p>
-</div>
-{% endif %}
-
-{% if site.data.tradutores and site.data.tradutores.size > 0 %}
-<div class="translate-bar-group">
-<form class="web-search translate-search" id="translate-form">
-  <select id="translate-service" class="search-select" aria-label="Serviço de tradução">
-  {% for tr in site.data.tradutores %}
-    <option value="{{ tr.name }}" data-en-pt="{{ tr.en_to_pt }}" data-pt-en="{{ tr.pt_to_en }}"{% if tr.default %} selected{% endif %}>{{ tr.name }}</option>
-  {% endfor %}
-  </select>
-  <select id="translate-dir" class="search-select translate-dir-select" aria-label="Direção da tradução" title="Direção do idioma">
-    <option value="auto" selected>Auto (EN↔PT)</option>
-    <option value="en-pt">EN → PT</option>
-    <option value="pt-en">PT → EN</option>
-  </select>
-  <input type="search" id="translate-query" class="search-input" placeholder="Traduzir (inglês ↔ português)..." aria-label="Texto para traduzir" autocomplete="off">
-  <button type="button" id="translate-ext-btn" class="search-btn translate-ext-btn" title="Abrir direto em nova aba (Ctrl+Enter)" aria-label="Abrir tradutor em nova aba">↗</button>
-  <button type="submit" class="search-btn">Traduzir</button>
-</form>
-<div id="translate-result-box" class="translate-result" style="display: none;">
-  <div class="translate-result-header">
-    <button type="button" id="translate-flip-btn" class="translate-badge" title="Clique para inverter a direção">EN → PT ⇄</button>
-    <div class="translate-result-actions">
-      <button type="button" id="translate-copy-btn" class="translate-action-btn">Copiar</button>
-      <button type="button" id="translate-open-result-btn" class="translate-action-btn">Abrir ↗</button>
-      <button type="button" id="translate-close-btn" class="translate-action-btn" title="Fechar" aria-label="Fechar">✕</button>
+<div class="top-bars" id="top-bars">
+  <div class="bar-tabs" role="tablist" aria-label="Ferramentas rápidas">
+    {% if site.data.buscadores and site.data.buscadores.size > 0 %}
+    <button type="button" class="bar-tab is-active" role="tab" aria-selected="true" data-tab="search" title="Busca na internet (Alt+1)">Busca <kbd>Alt+1</kbd></button>
+    {% endif %}
+    {% if site.data.ias and site.data.ias.size > 0 %}
+    <button type="button" class="bar-tab" role="tab" aria-selected="false" data-tab="ai" title="Perguntar à IA (Alt+2)">IA <kbd>Alt+2</kbd></button>
+    {% endif %}
+    {% if site.data.tradutores and site.data.tradutores.size > 0 %}
+    <button type="button" class="bar-tab" role="tab" aria-selected="false" data-tab="translate" title="Tradutor EN ↔ PT (Alt+3)">Tradutor <kbd>Alt+3</kbd></button>
+    {% endif %}
+  </div>
+  {% if site.data.buscadores and site.data.buscadores.size > 0 %}
+  <div class="bar-panel" data-panel="search">
+    <form class="web-search" id="web-search-form">
+      <select id="search-engine" class="search-select" aria-label="Motor de busca">
+      {% for engine in site.data.buscadores %}
+        <option value="{{ engine.url }}"{% if engine.default %} selected{% endif %}>{{ engine.name }}</option>
+      {% endfor %}
+      </select>
+      <input type="search" id="search-query" class="search-input" placeholder="Buscar na internet..." aria-label="Termo de busca" autocomplete="off" autofocus>
+      <button type="submit" class="search-btn">Buscar</button>
+    </form>
+  </div>
+  {% endif %}
+  {% if site.data.ias and site.data.ias.size > 0 %}
+  <div class="bar-panel" data-panel="ai" style="display: none;">
+    <div class="ai-bar-group">
+      <form class="web-search ai-search" id="ai-search-form">
+        <select id="ai-engine" class="search-select" aria-label="Inteligência Artificial">
+        {% for ai in site.data.ias %}
+          <option value="{{ ai.url }}"{% if ai.copy_prompt %} data-copy="true"{% endif %}{% if ai.default %} selected{% endif %}>{{ ai.name }}</option>
+        {% endfor %}
+        </select>
+        <input type="search" id="ai-query" class="search-input" placeholder="Perguntar à IA..." aria-label="Pergunta para a IA" autocomplete="off">
+        <button type="submit" class="search-btn">Perguntar</button>
+      </form>
+      <p id="ai-copy-hint" class="ai-hint" style="display: none;"></p>
     </div>
   </div>
-  <div id="translate-result-text" class="translate-result-text"></div>
-</div>
-</div>
-{% endif %}
+  {% endif %}
+  {% if site.data.tradutores and site.data.tradutores.size > 0 %}
+  <div class="bar-panel" data-panel="translate" style="display: none;">
+    <div class="translate-bar-group">
+      <form class="web-search translate-search" id="translate-form">
+        <select id="translate-service" class="search-select" aria-label="Serviço de tradução">
+        {% for tr in site.data.tradutores %}
+          <option value="{{ tr.name }}" data-en-pt="{{ tr.en_to_pt }}" data-pt-en="{{ tr.pt_to_en }}"{% if tr.default %} selected{% endif %}>{{ tr.name }}</option>
+        {% endfor %}
+        </select>
+        <select id="translate-dir" class="search-select translate-dir-select" aria-label="Direção da tradução" title="Direção do idioma">
+          <option value="auto" selected>Auto (EN↔PT)</option>
+          <option value="en-pt">EN → PT</option>
+          <option value="pt-en">PT → EN</option>
+        </select>
+        <input type="search" id="translate-query" class="search-input" placeholder="Traduzir (inglês ↔ português)..." aria-label="Texto para traduzir" autocomplete="off">
+        <button type="button" id="translate-ext-btn" class="search-btn translate-ext-btn" title="Abrir direto em nova aba (Ctrl+Enter)" aria-label="Abrir tradutor em nova aba">↗</button>
+        <button type="submit" class="search-btn">Traduzir</button>
+      </form>
+      <div id="translate-result-box" class="translate-result" style="display: none;">
+        <div class="translate-result-header">
+          <button type="button" id="translate-flip-btn" class="translate-badge" title="Clique para inverter a direção">EN → PT ⇄</button>
+          <div class="translate-result-actions">
+            <button type="button" id="translate-copy-btn" class="translate-action-btn">Copiar</button>
+            <button type="button" id="translate-open-result-btn" class="translate-action-btn">Abrir ↗</button>
+            <button type="button" id="translate-close-btn" class="translate-action-btn" title="Fechar" aria-label="Fechar">✕</button>
+          </div>
+        </div>
+        <div id="translate-result-text" class="translate-result-text"></div>
+      </div>
+    </div>
+  </div>
+  {% endif %}
 </div>
 
 <div id="links-container">
@@ -88,7 +106,10 @@ title: Home
 
 {% for group in site.data.links %}
 <section class="category-section" data-category="{{ group.category | downcase }}">
-  <h2 class="category-title">{{ group.category }}</h2>
+  <h2 class="category-title category-toggle" role="button" tabindex="0" aria-expanded="true" title="Clique para recolher ou expandir">
+    <span class="category-label">{{ group.category }}</span>
+    <span class="category-count">({{ group.items.size }})</span>
+  </h2>
   <div class="links-grid">
   {% for item in group.items %}
     {% assign icon_file = item.icon | default: "link.svg" %}
@@ -146,11 +167,104 @@ title: Home
 
 <script>
 (function () {
+  var clockEl = document.getElementById('terminal-clock');
+  if (clockEl) {
+    var days = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+    var months = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+    function updateClock() {
+      var now = new Date();
+      var hh = String(now.getHours()).padStart(2, '0');
+      var mm = String(now.getMinutes()).padStart(2, '0');
+      clockEl.textContent = days[now.getDay()] + ', ' + now.getDate() + ' ' + months[now.getMonth()] + ' • ' + hh + ':' + mm;
+    }
+    updateClock();
+    setInterval(updateClock, 15000);
+  }
+
+  var tabBtns = document.querySelectorAll('.bar-tab');
+  var tabPanels = document.querySelectorAll('.bar-panel');
+  var tabInputIds = { search: 'search-query', ai: 'ai-query', translate: 'translate-query' };
+
+  function activateTab(tabName, shouldFocus) {
+    tabBtns.forEach(function (btn) {
+      var active = btn.getAttribute('data-tab') === tabName;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    tabPanels.forEach(function (panel) {
+      var active = panel.getAttribute('data-panel') === tabName;
+      panel.style.display = active ? '' : 'none';
+    });
+    if (shouldFocus && tabInputIds[tabName]) {
+      var targetInput = document.getElementById(tabInputIds[tabName]);
+      if (targetInput) targetInput.focus();
+    }
+  }
+
+  tabBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      activateTab(btn.getAttribute('data-tab'), true);
+    });
+  });
+
+  var storageKey = 'homepage_collapsed_cats';
+  var collapsedCats = {};
+  try {
+    var saved = localStorage.getItem(storageKey);
+    if (saved) collapsedCats = JSON.parse(saved) || {};
+  } catch (err) {}
+
+  function saveCollapsed() {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(collapsedCats));
+    } catch (err) {}
+  }
+
+  document.querySelectorAll('.category-section').forEach(function (sec) {
+    var catKey = sec.getAttribute('data-category') || '';
+    var toggle = sec.querySelector('.category-toggle');
+    if (!toggle) return;
+    if (collapsedCats[catKey]) {
+      sec.classList.add('is-collapsed');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+    function toggleCategory() {
+      var collapsed = sec.classList.toggle('is-collapsed');
+      toggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      if (collapsed) {
+        collapsedCats[catKey] = true;
+      } else {
+        delete collapsedCats[catKey];
+      }
+      saveCollapsed();
+    }
+    toggle.addEventListener('click', toggleCategory);
+    toggle.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleCategory();
+      }
+    });
+  });
+
   var input = document.getElementById('link-filter');
+  var linksContainer = document.getElementById('links-container');
+  var firstMatchEl = null;
   if (!input) return;
 
   function applyFilter() {
     var q = input.value.trim().toLowerCase();
+    if (linksContainer) {
+      linksContainer.classList.toggle('is-filtering', q !== '');
+    }
+    if (firstMatchEl) {
+      firstMatchEl.classList.remove('first-match');
+      firstMatchEl = null;
+    }
+
+    var firstQuick = null;
+    var firstCard = null;
+    var firstOther = null;
 
     var quickSection = document.getElementById('quick-section');
     if (quickSection) {
@@ -160,7 +274,10 @@ title: Home
         var name = btn.getAttribute('data-name') || '';
         var show = q === '' || name.indexOf(q) !== -1;
         btn.style.display = show ? '' : 'none';
-        if (show) quickVisible++;
+        if (show) {
+          quickVisible++;
+          if (!firstQuick) firstQuick = btn;
+        }
       });
       quickSection.style.display = quickVisible > 0 ? '' : 'none';
     }
@@ -176,7 +293,10 @@ title: Home
         var name = card.getAttribute('data-name') || '';
         var show = q === '' || catMatch || name.indexOf(q) !== -1;
         card.style.display = show ? '' : 'none';
-        if (show) visibleCount++;
+        if (show) {
+          visibleCount++;
+          if (!firstCard) firstCard = card;
+        }
       });
 
       section.style.display = visibleCount > 0 ? '' : 'none';
@@ -191,7 +311,10 @@ title: Home
           var name = link.getAttribute('data-name') || '';
           var show = q === '' || name.indexOf(q) !== -1;
           link.style.display = show ? '' : 'none';
-          if (show) othersVisible++;
+          if (show) {
+            othersVisible++;
+            if (!firstOther) firstOther = link;
+          }
         });
         othersSection.style.display = othersVisible > 0 ? '' : 'none';
         if (q !== '' && othersVisible > 0) {
@@ -201,11 +324,57 @@ title: Home
         }
       }
     }
+
+    if (q !== '') {
+      firstMatchEl = firstCard || firstQuick || firstOther;
+      if (firstMatchEl) {
+        firstMatchEl.classList.add('first-match');
+      }
+    }
   }
 
   input.addEventListener('input', applyFilter);
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && firstMatchEl) {
+      e.preventDefault();
+      if (firstMatchEl.target === '_blank') {
+        window.open(firstMatchEl.href, '_blank', 'noopener,noreferrer');
+      } else {
+        window.location.href = firstMatchEl.href;
+      }
+    }
+  });
 
   document.addEventListener('keydown', function (e) {
+    if (e.altKey && !e.ctrlKey && !e.metaKey) {
+      var k = (e.key || '').toLowerCase();
+      if (k === '1') {
+        e.preventDefault();
+        activateTab('search', true);
+        return;
+      } else if (k === '2') {
+        e.preventDefault();
+        activateTab('ai', true);
+        return;
+      } else if (k === '3') {
+        e.preventDefault();
+        activateTab('translate', true);
+        return;
+      } else if (k === 'k') {
+        var kpBtn = document.getElementById('keypad-open-btn');
+        var kpMod = document.getElementById('keypad-modal');
+        if (kpBtn && kpMod) {
+          e.preventDefault();
+          if (kpMod.style.display === 'none') {
+            kpBtn.click();
+          } else {
+            var kpCls = document.getElementById('keypad-close-btn');
+            if (kpCls) kpCls.click();
+          }
+          return;
+        }
+      }
+    }
     var kpModal = document.getElementById('keypad-modal');
     if (kpModal && kpModal.style.display !== 'none') return;
     var tag = document.activeElement ? document.activeElement.tagName : '';
