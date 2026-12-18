@@ -15,7 +15,7 @@ title: Home
     <option value="{{ engine.url }}"{% if engine.default %} selected{% endif %}>{{ engine.name }}</option>
   {% endfor %}
   </select>
-  <input type="search" id="search-query" class="search-input" placeholder="Buscar na internet..." aria-label="Termo de busca" autocomplete="off">
+  <input type="search" id="search-query" class="search-input" placeholder="Buscar na internet..." aria-label="Termo de busca" autocomplete="off" autofocus>
   <button type="submit" class="search-btn">Buscar</button>
 </form>
 {% endif %}
@@ -144,6 +144,7 @@ title: Home
   var searchEngine = document.getElementById('search-engine');
   var searchQuery = document.getElementById('search-query');
   if (searchForm && searchEngine && searchQuery) {
+    searchQuery.focus();
     searchForm.addEventListener('submit', function (e) {
       e.preventDefault();
       var q = searchQuery.value.trim();
