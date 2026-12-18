@@ -69,3 +69,6 @@ Links menos relevantes no rodapé ficam em [`_data/outros.yml`](_data/outros.yml
   url: https://exemplo.com/
   new_tab: false       # opcional (por padrão abre em nova aba)
 ```
+
+## Ferramentas adicionais
+- **Teclado Alfanumérico (`123 / ABC`)**: botão no topo direito que abre um teclado padrão de smartphone (`2=ABC` até `9=WXYZ`) para digitar/converter sequências numéricas e copiá-las rapidamente (o campo é limpo automaticamente ao fechar).

@@ -24,6 +24,33 @@ header {
   color: #b5e853;
 }
 
+.header-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.keypad-trigger-btn {
+  background: #1a1a1a;
+  color: #b5e853;
+  border: 1px solid #3a4a1c;
+  border-radius: 4px;
+  padding: 7px 11px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.keypad-trigger-btn:hover,
+.keypad-trigger-btn:focus-visible {
+  border-color: #b5e853;
+  background: rgba(181, 232, 83, 0.1);
+  outline: none;
+}
+
 .filter-input {
   background: #1a1a1a;
   color: #eaeaea;
@@ -343,4 +370,157 @@ header {
   margin: 10px 0 0 0;
   font-size: 0.85rem;
   color: #888;
+}
+
+.keypad-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.keypad-dialog {
+  width: 100%;
+  max-width: 310px;
+  background: #171717;
+  border: 1px solid #b5e853;
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.75), 0 0 16px rgba(181, 232, 83, 0.15);
+}
+
+.keypad-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.keypad-title {
+  color: #b5e853;
+  font-weight: bold;
+  font-size: 0.98rem;
+}
+
+.keypad-close-btn {
+  background: transparent;
+  color: #aaa;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 2px 7px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.keypad-close-btn:hover {
+  color: #b5e853;
+  border-color: #3a4a1c;
+}
+
+.keypad-display-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.keypad-output {
+  flex: 1 1 auto;
+  min-width: 0;
+  background: #111;
+  color: #ffffff;
+  border: 1px solid #333;
+  border-radius: 6px;
+  padding: 9px 11px;
+  font-family: inherit;
+  font-size: 1.15rem;
+  letter-spacing: 2px;
+  outline: none;
+}
+
+.keypad-output:focus {
+  border-color: #b5e853;
+}
+
+.keypad-copy-btn {
+  background: #1a1a1a;
+  color: #b5e853;
+  border: 1px solid #3a4a1c;
+  border-radius: 6px;
+  padding: 9px 13px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.keypad-copy-btn:hover,
+.keypad-copy-btn:focus-visible {
+  border-color: #b5e853;
+  background: rgba(181, 232, 83, 0.12);
+  outline: none;
+}
+
+.keypad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+
+.keypad-key {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 6px;
+  background: #1f1f1f;
+  border: 1px solid #2f2f2f;
+  border-radius: 8px;
+  color: #eaeaea;
+  font-family: inherit;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.12s ease, background 0.12s ease, transform 0.08s ease;
+}
+
+.keypad-key:hover,
+.keypad-key:focus-visible {
+  border-color: #b5e853;
+  background: rgba(181, 232, 83, 0.08);
+  outline: none;
+}
+
+.keypad-key:active,
+.keypad-key.key-flash {
+  border-color: #b5e853;
+  background: rgba(181, 232, 83, 0.22);
+  transform: scale(0.97);
+}
+
+.key-num {
+  font-size: 1.35rem;
+  font-weight: bold;
+  color: #ffffff;
+  line-height: 1.15;
+}
+
+.key-fn-main {
+  font-size: 1.15rem;
+  font-weight: bold;
+  color: #b5e853;
+  line-height: 1.25;
+}
+
+.key-abc {
+  font-size: 0.72rem;
+  letter-spacing: 1.5px;
+  color: #b5e853;
+  margin-top: 2px;
+  line-height: 1.1;
 }

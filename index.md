@@ -5,7 +5,10 @@ title: Home
 
 <div class="home-header">
   <h1>/home</h1>
-  <input type="search" id="link-filter" class="filter-input" placeholder="Filtrar (/)" aria-label="Filtrar links" autocomplete="off">
+  <div class="header-tools">
+    <button type="button" id="keypad-open-btn" class="keypad-trigger-btn" title="Abrir teclado alfanumérico (123 / ABC)" aria-haspopup="dialog" aria-controls="keypad-modal">123 / ABC</button>
+    <input type="search" id="link-filter" class="filter-input" placeholder="Filtrar (/)" aria-label="Filtrar links" autocomplete="off">
+  </div>
 </div>
 
 <div class="top-bars">
@@ -114,6 +117,33 @@ title: Home
 </footer>
 </div>
 
+<div id="keypad-modal" class="keypad-modal" role="dialog" aria-modal="true" aria-labelledby="keypad-title" style="display: none;">
+  <div class="keypad-dialog">
+    <div class="keypad-header">
+      <span id="keypad-title" class="keypad-title">Teclado Alfanumérico</span>
+      <button type="button" id="keypad-close-btn" class="keypad-close-btn" aria-label="Fechar teclado" title="Fechar (Esc)">✕</button>
+    </div>
+    <div class="keypad-display-row">
+      <input type="text" id="keypad-output" class="keypad-output" inputmode="none" placeholder="Números..." aria-label="Resultado numérico" autocomplete="off" spellcheck="false">
+      <button type="button" id="keypad-copy-btn" class="keypad-copy-btn" title="Copiar números (Enter)">Copiar</button>
+    </div>
+    <div class="keypad-grid">
+      <button type="button" class="keypad-key" data-digit="1"><span class="key-num">1</span><span class="key-abc">&nbsp;</span></button>
+      <button type="button" class="keypad-key" data-digit="2"><span class="key-num">2</span><span class="key-abc">ABC</span></button>
+      <button type="button" class="keypad-key" data-digit="3"><span class="key-num">3</span><span class="key-abc">DEF</span></button>
+      <button type="button" class="keypad-key" data-digit="4"><span class="key-num">4</span><span class="key-abc">GHI</span></button>
+      <button type="button" class="keypad-key" data-digit="5"><span class="key-num">5</span><span class="key-abc">JKL</span></button>
+      <button type="button" class="keypad-key" data-digit="6"><span class="key-num">6</span><span class="key-abc">MNO</span></button>
+      <button type="button" class="keypad-key" data-digit="7"><span class="key-num">7</span><span class="key-abc">PQRS</span></button>
+      <button type="button" class="keypad-key" data-digit="8"><span class="key-num">8</span><span class="key-abc">TUV</span></button>
+      <button type="button" class="keypad-key" data-digit="9"><span class="key-num">9</span><span class="key-abc">WXYZ</span></button>
+      <button type="button" class="keypad-key keypad-fn" data-action="clear" title="Limpar tudo"><span class="key-fn-main">C</span><span class="key-abc">Limpar</span></button>
+      <button type="button" class="keypad-key" data-digit="0"><span class="key-num">0</span><span class="key-abc">+</span></button>
+      <button type="button" class="keypad-key keypad-fn" data-action="backspace" title="Apagar último dígito"><span class="key-fn-main">⌫</span><span class="key-abc">Apagar</span></button>
+    </div>
+  </div>
+</div>
+
 <script>
 (function () {
   var input = document.getElementById('link-filter');
@@ -176,6 +206,8 @@ title: Home
   input.addEventListener('input', applyFilter);
 
   document.addEventListener('keydown', function (e) {
+    var kpModal = document.getElementById('keypad-modal');
+    if (kpModal && kpModal.style.display !== 'none') return;
     var tag = document.activeElement ? document.activeElement.tagName : '';
     var isEditing = tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA';
     if (e.key === '/' && !isEditing) {
@@ -486,6 +518,128 @@ title: Home
         trBox.style.display = 'none';
       });
     }
+  }
+
+  var kpOpenBtn = document.getElementById('keypad-open-btn');
+  var kpModal = document.getElementById('keypad-modal');
+  var kpCloseBtn = document.getElementById('keypad-close-btn');
+  var kpOutput = document.getElementById('keypad-output');
+  var kpCopyBtn = document.getElementById('keypad-copy-btn');
+
+  if (kpOpenBtn && kpModal && kpOutput && kpCopyBtn) {
+    var t9Map = {
+      'a':'2','b':'2','c':'2',
+      'd':'3','e':'3','f':'3',
+      'g':'4','h':'4','i':'4',
+      'j':'5','k':'5','l':'5',
+      'm':'6','n':'6','o':'6',
+      'p':'7','q':'7','r':'7','s':'7',
+      't':'8','u':'8','v':'8',
+      'w':'9','x':'9','y':'9','z':'9'
+    };
+
+    function toT9Digits(str) {
+      var clean = str;
+      if (clean.normalize) {
+        clean = clean.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      }
+      var out = '';
+      for (var i = 0; i < clean.length; i++) {
+        var ch = clean.charAt(i).toLowerCase();
+        if (ch >= '0' && ch <= '9') {
+          out += ch;
+        } else if (t9Map[ch]) {
+          out += t9Map[ch];
+        }
+      }
+      return out;
+    }
+
+    function flashKey(digit) {
+      var btn = kpModal.querySelector('.keypad-key[data-digit="' + digit + '"]');
+      if (!btn) return;
+      btn.classList.add('key-flash');
+      setTimeout(function () { btn.classList.remove('key-flash'); }, 140);
+    }
+
+    function openKeypad() {
+      kpModal.style.display = 'flex';
+      kpOutput.value = '';
+      kpOutput.focus();
+    }
+
+    function closeKeypad() {
+      kpOutput.value = '';
+      kpModal.style.display = 'none';
+    }
+
+    function copyKeypadValue() {
+      if (!kpOutput.value) return;
+      copyToClipboard(kpOutput.value);
+      var prev = kpCopyBtn.textContent;
+      kpCopyBtn.textContent = 'Copiado!';
+      setTimeout(function () { kpCopyBtn.textContent = prev; }, 1500);
+    }
+
+    kpOpenBtn.addEventListener('click', openKeypad);
+    if (kpCloseBtn) kpCloseBtn.addEventListener('click', closeKeypad);
+
+    kpModal.addEventListener('click', function (e) {
+      if (e.target === kpModal) closeKeypad();
+    });
+
+    var kpKeys = kpModal.querySelectorAll('.keypad-key');
+    kpKeys.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var digit = btn.getAttribute('data-digit');
+        var action = btn.getAttribute('data-action');
+        if (digit !== null) {
+          kpOutput.value += digit;
+          flashKey(digit);
+        } else if (action === 'backspace') {
+          kpOutput.value = kpOutput.value.slice(0, -1);
+        } else if (action === 'clear') {
+          kpOutput.value = '';
+        }
+        kpOutput.focus();
+      });
+    });
+
+    kpOutput.addEventListener('input', function () {
+      var converted = toT9Digits(kpOutput.value);
+      if (kpOutput.value !== converted) {
+        kpOutput.value = converted;
+      }
+    });
+
+    kpCopyBtn.addEventListener('click', copyKeypadValue);
+
+    document.addEventListener('keydown', function (e) {
+      if (kpModal.style.display === 'none') return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeKeypad();
+        return;
+      }
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        copyKeypadValue();
+        return;
+      }
+      if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        var mapped = toT9Digits(e.key);
+        if (mapped) {
+          flashKey(mapped);
+          if (document.activeElement !== kpOutput) {
+            e.preventDefault();
+            kpOutput.value += mapped;
+          }
+        }
+      } else if (e.key === 'Backspace' && document.activeElement !== kpOutput) {
+        e.preventDefault();
+        kpOutput.value = kpOutput.value.slice(0, -1);
+      }
+    });
   }
 })();
 </script>
