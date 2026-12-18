@@ -8,6 +8,18 @@ title: Home
   <input type="search" id="link-filter" class="filter-input" placeholder="Filtrar (/)" aria-label="Filtrar links" autocomplete="off">
 </div>
 
+{% if site.data.buscadores and site.data.buscadores.size > 0 %}
+<form class="web-search" id="web-search-form">
+  <select id="search-engine" class="search-select" aria-label="Motor de busca">
+  {% for engine in site.data.buscadores %}
+    <option value="{{ engine.url }}"{% if engine.default %} selected{% endif %}>{{ engine.name }}</option>
+  {% endfor %}
+  </select>
+  <input type="search" id="search-query" class="search-input" placeholder="Buscar na internet..." aria-label="Termo de busca" autocomplete="off">
+  <button type="submit" class="search-btn">Buscar</button>
+</form>
+{% endif %}
+
 <div id="links-container">
 {% if site.data.mais_acessados and site.data.mais_acessados.size > 0 %}
 <section class="quick-section" id="quick-section">
@@ -116,7 +128,9 @@ title: Home
   input.addEventListener('input', applyFilter);
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === '/' && document.activeElement !== input) {
+    var tag = document.activeElement ? document.activeElement.tagName : '';
+    var isEditing = tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA';
+    if (e.key === '/' && !isEditing) {
       e.preventDefault();
       input.focus();
     } else if (e.key === 'Escape' && document.activeElement === input) {
@@ -125,5 +139,23 @@ title: Home
       input.blur();
     }
   });
+
+  var searchForm = document.getElementById('web-search-form');
+  var searchEngine = document.getElementById('search-engine');
+  var searchQuery = document.getElementById('search-query');
+  if (searchForm && searchEngine && searchQuery) {
+    searchForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var q = searchQuery.value.trim();
+      if (!q) {
+        searchQuery.focus();
+        return;
+      }
+      var tpl = searchEngine.value;
+      var encoded = encodeURIComponent(q);
+      var target = tpl.indexOf('{q}') !== -1 ? tpl.split('{q}').join(encoded) : tpl + encoded;
+      window.open(target, '_blank', 'noopener,noreferrer');
+    });
+  }
 })();
 </script>

@@ -4,6 +4,17 @@ Página inicial pessoal em Jekyll (`jekyll-theme-hacker`) hospedada via GitHub P
 
 ## Como expandir
 
+### Buscadores (barra de pesquisa no topo)
+Os motores de busca ficam em [`_data/buscadores.yml`](_data/buscadores.yml). Para adicionar novos sites de busca:
+
+```yaml
+- name: Meu Buscador
+  url: https://exemplo.com/search?q=
+  default: true        # opcional (define como padrão)
+```
+
+*(Se o termo de busca precisar ficar no meio da URL, use `{q}` no local desejado, ex.: `https://exemplo.com/busca/{q}/itens`.)*
+
 ### Mais acessados (somente ícone)
 Os botões de acesso rápido no topo ficam em [`_data/mais_acessados.yml`](_data/mais_acessados.yml):
 

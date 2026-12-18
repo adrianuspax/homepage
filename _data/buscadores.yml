@@ -1,0 +1,19 @@
+# Motores de busca e pesquisas em sites exibidos no topo da página.
+# O item com `default: true` (ou o primeiro da lista) será o padrão.
+# Use `{q}` na URL caso o termo não fique no final; caso contrário, ele é concatenado ao fim.
+
+- name: Google
+  url: https://www.google.com/search?q=
+  default: true
+- name: Youtube
+  url: https://www.youtube.com/results?search_query=
+- name: Youtube Music
+  url: https://music.youtube.com/search?q=
+- name: DuckDuckGo
+  url: https://duckduckgo.com/?q=
+- name: Bing
+  url: https://www.bing.com/search?q=
+- name: Wikipedia
+  url: https://pt.wikipedia.org/w/index.php?search=
+- name: GitHub
+  url: https://github.com/search?q=
